@@ -23,7 +23,9 @@ var player;
 		platform1.y = platform0.y- platform0.height/2 - platform1.height/2;
 		platform1.color = "#66ff33";
 		platform1.vx = 3;
-		
+		platform1.x = 650;
+		platform1.y = 300;
+
 	platform2 = new GameObject();
 		platform2.width = canvas.width-300;
 		platform2.x = platform0.width/2;
@@ -33,7 +35,7 @@ var player;
 
 		
 	
-	goal = new GameObject({width:24, height:50, x:platform1.x, y:platform1.y+100, color:"#00ffff"});
+	goal = new GameObject({width:24, height:50, x:platform1.x-550, y:platform1.y+100, color:"#00ffff"});
 	
 
 	var fX = .85;
@@ -74,6 +76,7 @@ function animate()
 	player.y += Math.round(player.vy);
 	
 
+	// platform 0 is bottom
 	while(platform0.hitTestPoint(player.bottom()) && player.vy >=0)
 	{
 		player.y--;
@@ -95,6 +98,8 @@ function animate()
 		player.y++;
 		player.vy = 0;
 	}
+
+	//platform 2 is top
 	while(platform2.hitTestPoint(player.top()) && player.vy <=0)
 	{
 		player.y++;
@@ -117,18 +122,21 @@ function animate()
 		player.vx = 0;
 	}
 	
+	
+	//---------Objective: Save Me!---------------------------------------------------------------------------------------------------- 
+	//---------Add a wall that will stop the player from falling--------------------------------------------------------------------------------
+
+	//the blocking point
 	while(platform1.hitTestPoint(player.left()))
 	{
 		player.x++;
 	}
 	
-	//---------Objective: Save Me!---------------------------------------------------------------------------------------------------- 
-	//---------Add a wall that will stop the player from falling--------------------------------------------------------------------------------
-
-
-	
-	
-
+	while(platform1.hitTestPoint(player.right()) && player.vx >=0)
+	{
+		player.x--;
+		player.vx = 0;
+	}
 
 
 	
@@ -139,6 +147,7 @@ function animate()
 	
 	
 	platform0.drawRect();
+	platform1.drawRect();
 	platform2.drawRect();
 	
 	player.drawRect();
